@@ -1,0 +1,15 @@
+{
+  "source_commit": "f6ada11117ac760bcd2fa3a84897d0ff703cb292",
+  "smoke_sha256": "47fc9b260f7aa3c209fccaaa3dc96e2db60b0f6974914302528a72ef8b1efd9e",
+  "run_id": "20261222T043147Z-46e376",
+  "status": "passed",
+  "test_mode": "builtin_heuristics",
+  "checks": [
+    "Redis consumer and HTTP agent card ready",
+    "Synthetic transcript split and entities extracted",
+    "Redis task, session, and turn correlation",
+    "HTTP analysis sanitizes instruction-like transcript text",
+    "HTTP output published to Redis with correlation; no dead-letter messages"
+  ],
+  "cleanup_complete": true
+}

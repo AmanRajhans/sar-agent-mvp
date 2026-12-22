@@ -115,7 +115,11 @@ class ClueMeisterAgent:
         self.session_buffer: Dict[str, List[Dict[str, Any]]] = {}
         self._session_buffer_timestamps: Dict[str, float] = {}
         self.session_buffer_ttl: int = int(os.getenv("SESSION_BUFFER_TTL", 3600))
-        self.verification_engine = SARVerificationEngine(gemini_model=self.gemini_model)
+        self.verification_engine = None
+        if os.getenv("CLUEMEISTER_DISABLE_PROBABILITY_KG", "").lower() == "true":
+            logger.info("Probability KG verification disabled")
+        else:
+            self.verification_engine = SARVerificationEngine(gemini_model=self.gemini_model)
 
         # Session payload store — raw agent payloads for rule-based clue map extraction
         self.session_payloads: Dict[str, List[Dict[str, Any]]] = {}
@@ -1556,7 +1560,11 @@ class ClueMeisterAgent:
                 "timestamp":  datetime.utcnow().isoformat() + "Z",
             }
 
-        verification = self.verification_engine.verify_session(session_id, agent_outputs)
+        if self.verification_engine is None:
+            verification = {"status": "unavailable", "claims": [],
+                            "summary": {"reason": "Probability KG verification disabled"}}
+        else:
+            verification = self.verification_engine.verify_session(session_id, agent_outputs)
 
         brief = {}
         try:

@@ -1,0 +1,106 @@
+{
+  "mode": "Fictional input, Interview heuristics, deterministic briefing. Unvalidated.",
+  "interview.in.raw": {
+    "session_id": "fictional-64e1bf5e9c224580acb444b98adb634d",
+    "turn_id": "turn-1",
+    "task_id": "85a67f642da2418b8e05be0d1db834a7",
+    "transcript_text": "I definitely saw Alex near Pine Trail at 3pm. I clearly saw the red jacket and blue backpack."
+  },
+  "interview.analysis.raw": {
+    "status": "success",
+    "analysis": {
+      "summary": "Analyzed 2 sections from transcript",
+      "total_sections": 2,
+      "confidence_analysis": [
+        {
+          "section": "I definitely saw Alex near Pine Trail at 3pm",
+          "confidence_score": 3,
+          "confidence_level": "medium"
+        },
+        {
+          "section": "I clearly saw the red jacket and blue backpack.",
+          "confidence_score": 3,
+          "confidence_level": "medium"
+        }
+      ],
+      "entity_extraction": [
+        {
+          "section": "I definitely saw Alex near Pine Trail at 3pm",
+          "entities": {
+            "people": [
+              "Alex",
+              "Pine",
+              "Trail"
+            ],
+            "places": [],
+            "times": [
+              "3pm"
+            ]
+          }
+        },
+        {
+          "section": "I clearly saw the red jacket and blue backpack.",
+          "entities": {
+            "people": [],
+            "places": [],
+            "times": []
+          }
+        }
+      ],
+      "important_sections": [],
+      "high_confidence_sections": [],
+      "low_confidence_sections": [],
+      "analysis_timestamp": "2026-12-22T04:34:46.830803Z"
+    },
+    "metadata": {
+      "agent_name": "interview-agent",
+      "agent_version": "interview-agent-v1.0",
+      "processed_at": "2026-12-22T04:34:46.830810Z"
+    },
+    "task_id": "85a67f642da2418b8e05be0d1db834a7",
+    "session_id": "fictional-64e1bf5e9c224580acb444b98adb634d",
+    "turn_id": "turn-1"
+  },
+  "buffer": {
+    "key": "cluemeister:session:fictional-64e1bf5e9c224580acb444b98adb634d:payloads",
+    "exact_payload_match": true,
+    "turn_id": "turn-1"
+  },
+  "clue.query.raw": {
+    "session_id": "fictional-64e1bf5e9c224580acb444b98adb634d",
+    "request_id": "4cf2e1aa8bd148aeb537a4b87fb0554a"
+  },
+  "cluemeister.analysis.raw (without clue_map)": {
+    "type": "on_demand_analysis",
+    "request_id": "4cf2e1aa8bd148aeb537a4b87fb0554a",
+    "session_id": "fictional-64e1bf5e9c224580acb444b98adb634d",
+    "status": "complete",
+    "brief": {
+      "headline": "6 session facts fused from 1 agents",
+      "confidence": 0.0,
+      "top_search_areas": [],
+      "urgent_conflicts": [],
+      "llm_summary": "• Current incident (event, 72%)\n• Witness report (event, 72%)\n• Alex (person, 70%)\n• Pine (person, 70%)\n• Trail (person, 70%)",
+      "debug": {}
+    },
+    "verification": {
+      "status": "unavailable",
+      "summary": {
+        "reason": "Probability KG verification disabled"
+      },
+      "claims": []
+    },
+    "timestamp": "2026-12-22T04:34:47.035543Z"
+  },
+  "clue_map excerpt (Alex sources)": [
+    {
+      "agent": "interview",
+      "stream": "interview.analysis.raw",
+      "session_id": "fictional-64e1bf5e9c224580acb444b98adb634d",
+      "turn_id": "turn-1",
+      "field_path": "entity_extraction[0]",
+      "excerpt": "I definitely saw Alex near Pine Trail at 3pm",
+      "timestamp": "2026-12-22T04:34:46.830810Z"
+    }
+  ]
+}
